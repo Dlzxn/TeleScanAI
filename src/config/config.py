@@ -16,8 +16,14 @@ class TelegramBot:
 
 
 @dataclass
+class RabbitMQ:
+    rabbitmq_url: str
+    queue_name: str
+
+@dataclass
 class Config:
     telegram_bot: TelegramBot
+    rabbitmq : RabbitMQ
 
 
 def load_config() -> Config:
@@ -29,4 +35,12 @@ def load_config() -> Config:
         session_name=os.getenv('SESSION_NAME')
     )
 
-    return Config(telegram_bot=telegram_bot)
+    rabbitmq = RabbitMQ(
+        rabbitmq_url=os.getenv('RABBITMQ_URL'),
+        queue_name=os.getenv('QUEUE_NAME')
+    )
+
+    return Config(
+        telegram_bot=telegram_bot,
+        rabbitmq=rabbitmq
+        )

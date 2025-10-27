@@ -7,3 +7,8 @@ class FSMChannelOrText(StatesGroup):
     text = State()
 
 
+class FSMDateSelection(StatesGroup):
+    specific_day = State()
+    date_range = State()
+    from_date_to_present = State()
+    all_messages = State()

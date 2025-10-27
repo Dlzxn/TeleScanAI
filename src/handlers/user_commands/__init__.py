@@ -6,5 +6,5 @@ user_commands_main_router = Router(name=__name__)
 
 
 user_commands_main_router.include_routers(
-    parse_channels_router   
+    parse_channels_router
 )
